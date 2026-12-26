@@ -66,6 +66,131 @@ void test2()
 }
 
 
+template <typename T>
+
+void myswap(T &a, T &b)
+{
+    T temp = a;
+    a = b;
+    b = temp;
+}
+
+//选择排序
+template <class T>
+void mysort(T arr[], int len)
+{
+    for(int i = 0; i < len; i++)
+    {
+        int max = i; //最大数的下标
+        for(int j=i+1; j < len; j++)
+        {
+            if(arr[max] < arr[j])
+            {
+                max = j;
+            }
+        }
+        if(max != i) // 如果最大数的下标不是i ，交换两者
+        {
+            myswap(arr[max], arr[i]);
+        }
+    }
+}
+
+
+template <typename T>
+
+void printarr(T arr[], int len)
+{
+    for(int i = 0; i < len; i++)
+    {
+        cout << arr[i] << " ";
+    }
+
+    cout << endl;
+}
+
+void test1()
+{
+    //测试char数组
+    char chararr[] = "bcdefgh";
+    int num = sizeof(chararr) / sizeof(char);
+    mysort(chararr, num);
+    printarr(chararr,num);
+}
+
+void test33()
+{
+    //测试int数组
+    int intarr[] = {3,7,2,8,4,7,0,5,1,0,5,0,3,765,45,34,};
+    int num = sizeof(intarr) / sizeof(int);
+    mysort(intarr, num);
+    printarr(intarr,num);
+}
+
+
+
+int myadd01(int a, int b)
+{
+    return a + b;
+}
+
+template <typename T1, typename T2>
+auto myadd1(T1 a, T2 b)
+{
+    return a + b;
+}
+
+void test01()
+{
+    int a = 10;
+    int b = 344;
+
+    char c = 'c';
+
+    cout << myadd01(a, b) << endl;
+
+    //myadd1<int> (a,c);
+
+    cout << myadd1(a,c) << endl;
+    cout << myadd1(a,b) << endl;
+}
+                                      //普通函数和函数模板的区别
+
+
+
+//普通函数和函数模板的调用规则
+
+void myprint(int a, int b)
+{
+    cout << "调用的普通函数" << endl;
+}
+
+
+template <typename T>
+void myprint(T a, T b)
+{
+    cout << "调用的模板" << endl;
+}
+
+template<typename T>
+void myprint(T a, T b, T c)
+{
+    cout << "调用重载的模板" << endl;
+}
+
+void test111()
+{
+    int a = 100;
+    int b = 330;
+    myprint(a,b);  //调用普通函数
+
+    //2、可以通过模板
+}
+
+
+
+
+
 
 
  int main()
@@ -79,6 +204,12 @@ void test2()
     //test();
 
     //test2();
+
+    //test1();
+    //test33();
+
+
+    test01();
 
 
 
