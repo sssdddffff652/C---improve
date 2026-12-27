@@ -180,16 +180,57 @@ void myprint(T a, T b, T c)
 
 void test111()
 {
+    //如果函数模板和普通函数都可以实现，优先调用普通函数
+    //如果告诉编译器  普通函数是有的  但只是声明没有实现  或者不在当前文件内实现，就会报错找不到
+
     int a = 100;
     int b = 330;
     myprint(a,b);  //调用普通函数
 
     //2、可以通过模板
+    myprint<>(a,b); //调用模板函数
+
+    //3 函数模板也可以发生重载
+    int c = 30;
+    myprint(a,b,c); //调用重载的函数模板
+
+
+    //4 如果函数模板可以产生更好的匹配  有限调用函数模板
+    char c1 = 'a';
+    char c2 = 'n';
+
+    myprint(c1, c2);
 }
+                                                     //普通函数和模板函数的调用规则
 
 
 
 
+template <class nametype, class agetype>
+class person
+{
+    public:
+        person(nametype name, agetype age)
+        {
+            this->mname = name;
+            this->mage = age;
+        }
+        void showperson()
+        {
+            cout << "name: " << this->mname << endl;
+            cout << "age:" << this->mage << endl;
+        }
+    public:
+        nametype mname;
+        agetype mage;
+};                                               
+
+void test123()
+{
+    person<string,int> p1("算我空", 999);
+    p1.showperson();
+
+}
 
 
 
@@ -210,6 +251,10 @@ void test111()
 
 
     test01();
+    test111();
+
+
+    test123();
 
 
 
